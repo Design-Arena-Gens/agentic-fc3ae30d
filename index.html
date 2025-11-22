@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroNexus Platform</title>
+  <meta name="description" content="NeuroNexus Platform ? Admin & Lab Portals for neuroscience workflows.">
+  <link rel="icon" href="/assets/img/logo.svg">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="/">
+        <img src="/assets/img/logo.svg" alt="NeuroNexus" height="28" class="me-2"> NeuroNexus
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Portals</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/admin/">Admin Portal</a></li>
+              <li><a class="dropdown-item" href="/lab/">Lab Portal</a></li>
+            </ul>
+          </li>
+          <li id="navAnon" class="nav-item ms-lg-3">
+            <a class="btn btn-primary" href="#" data-bs-toggle="modal" data-bs-target="#authModal">Sign in</a>
+          </li>
+          <li id="navAuthed" class="nav-item dropdown d-none ms-lg-3">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"><i class="bi bi-person-circle me-1"></i><span id="navUserName">User</span></a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/admin/">Admin Portal</a></li>
+              <li><a class="dropdown-item" href="/lab/">Lab Portal</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button id="btnSignOut" class="dropdown-item">Sign out</button></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-6">
+          <h1 class="display-5 fw-bold text-dark">Orchestrate Neuroscience Workflows with Confidence</h1>
+          <p class="lead mt-3">Unified Admin & Lab portals to manage experiments, samples, and results?securely and efficiently.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="/lab/" class="btn btn-primary btn-lg">Enter Lab Portal</a>
+            <a href="/admin/" class="btn btn-outline-primary btn-lg">Go to Admin</a>
+          </div>
+          <div class="mt-3 text-muted small">Secure access with Firebase Authentication. Data-ready for PHP backend integration.</div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-body p-4">
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="p-3 bg-white border rounded text-center">
+                    <div class="fw-semibold">Experiments</div>
+                    <div class="display-6 text-primary">128</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="p-3 bg-white border rounded text-center">
+                    <div class="fw-semibold">Labs</div>
+                    <div class="display-6 text-primary">12</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="p-3 bg-white border rounded text-center">
+                    <div class="fw-semibold">Samples</div>
+                    <div class="display-6 text-primary">4.2k</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="p-3 bg-white border rounded text-center">
+                    <div class="fw-semibold">Uptime</div>
+                    <div class="display-6 text-success">99.9%</div>
+                  </div>
+                </div>
+              </div>
+              <div class="text-center mt-3 small text-muted">Illustrative metrics</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features" class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="badge badge-soft mb-2">Admin</div>
+              <h5 class="card-title">User & Access Control</h5>
+              <p class="card-text">Manage roles, approvals, and cross-lab collaboration with confidence.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="badge badge-soft mb-2">Lab</div>
+              <h5 class="card-title">Sample Tracking</h5>
+              <p class="card-text">Create, update, and trace samples through each experiment step.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="badge badge-soft mb-2">Data</div>
+              <h5 class="card-title">Realtime Ready</h5>
+              <p class="card-text">Firebase Realtime Database structure ready for seamless integration.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="badge badge-soft mb-2">Security</div>
+              <h5 class="card-title">Authentication</h5>
+              <p class="card-text">Email/password with extensible providers using Firebase Authentication.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="py-5 section-divider">
+    <div class="container py-4">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-lg-6">
+          <h3>Designed for seamless backend integration</h3>
+          <p>Forms and tables include semantic IDs and clean markup so a PHP backend can attach endpoints easily. Replace local fallback with API calls at your pace.</p>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Strict color palette and Bootstrap 5 grid</li>
+            <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Accessible components and ARIA attributes</li>
+            <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Clean separation of HTML, CSS, and JS</li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="ratio ratio-16x9 bg-white border rounded d-flex align-items-center justify-content-center">
+            <div class="text-center p-4">
+              <div class="display-6 text-primary"><i class="bi bi-node-plus"></i></div>
+              <div class="mt-2">Attach your endpoints under <code>/api</code> or use Firebase Database paths.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 bg-white footer">
+    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center">
+        <img src="/assets/img/logo.svg" alt="NeuroNexus" height="22" class="me-2"> <span class="fw-semibold">NeuroNexus</span>
+      </div>
+      <div class="text-muted small">? <span id="year"></span> NeuroNexus. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Sign in</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="authLoginPane">
+            <form class="nn-auth" data-mode="login" data-redirect="/lab/">
+              <div class="alert alert-danger auth-alert d-none" role="alert"></div>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required>
+              </div>
+              <button class="btn btn-primary w-100" type="submit">
+                <span class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+                Sign in
+              </button>
+            </form>
+            <div class="text-center mt-3 small">No account? <button class="btn btn-link p-0" data-auth-switch="register">Create one</button></div>
+          </div>
+          <div id="authRegisterPane" class="d-none">
+            <form class="nn-auth" data-mode="register" data-redirect="/lab/">
+              <div class="alert alert-danger auth-alert d-none" role="alert"></div>
+              <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" name="displayName" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required>
+              </div>
+              <button class="btn btn-primary w-100" type="submit">
+                <span class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+                Create account
+              </button>
+            </form>
+            <div class="text-center mt-3 small">Have an account? <button class="btn btn-link p-0" data-auth-switch="login">Sign in</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <!-- App scripts -->
+  <script src="/assets/js/firebase.js"></script>
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/auth.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

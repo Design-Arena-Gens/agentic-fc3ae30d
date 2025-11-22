@@ -1,0 +1,92 @@
+/* NeuroNexus Platform - Global Styles */
+:root {
+  --nn-primary: #0D6EFD;
+  --nn-bg: #FFFFFF;
+  --nn-text: #333333;
+  --nn-secondary: #F1F3F5;
+  --nn-success: #28A745;
+  --nn-warning: #FFC107;
+  --nn-error: #DC3545;
+  --nn-info: #0DCAF0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--nn-bg);
+  color: var(--nn-text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Bootstrap theme overrides via CSS variables */
+:root {
+  --bs-primary: var(--nn-primary);
+  --bs-success: var(--nn-success);
+  --bs-warning: var(--nn-warning);
+  --bs-danger: var(--nn-error);
+  --bs-info: var(--nn-info);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.hero {
+  padding: 4rem 0 3rem;
+  background: linear-gradient(180deg, rgba(13,110,253,0.06), rgba(13,110,253,0));
+}
+
+.section-divider {
+  border-top: 1px solid var(--nn-secondary);
+}
+
+.card {
+  border-color: var(--nn-secondary);
+}
+
+.badge-soft {
+  background: rgba(13, 110, 253, 0.08);
+  color: var(--nn-primary);
+}
+
+.btn-primary {
+  box-shadow: 0 6px 18px rgba(13,110,253,0.25);
+}
+
+.sidebar {
+  min-height: 100vh;
+  border-right: 1px solid var(--nn-secondary);
+}
+
+.sidebar .nav-link {
+  color: var(--nn-text);
+}
+
+.sidebar .nav-link.active {
+  background-color: rgba(13, 110, 253, 0.1);
+  color: var(--nn-primary);
+  font-weight: 600;
+}
+
+.content-area {
+  padding: 1.5rem;
+}
+
+.table thead th {
+  background-color: var(--nn-secondary);
+}
+
+.footer {
+  border-top: 1px solid var(--nn-secondary);
+  color: #666;
+}
+
+/* Minimal media queries; rely on grid */
+@media (max-width: 991.98px) {
+  .sidebar {
+    min-height: auto;
+  }
+}

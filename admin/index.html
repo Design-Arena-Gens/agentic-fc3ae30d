@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Portal ? NeuroNexus</title>
+  <link rel="icon" href="/assets/img/logo.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="/">
+        <img src="/assets/img/logo.svg" height="24" class="me-2" alt="NeuroNexus"> Admin Portal
+      </a>
+      <div class="d-flex align-items-center ms-auto">
+        <a href="/lab/" class="btn btn-outline-primary me-2 d-none d-md-inline">Lab Portal</a>
+        <button id="btnSignOut" class="btn btn-danger"><i class="bi bi-box-arrow-right me-1"></i>Sign out</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <aside class="col-12 col-lg-3 col-xl-2 sidebar p-3">
+        <nav class="nav flex-column">
+          <a class="nav-link active" data-bs-toggle="tab" href="#tabOverview"><i class="bi bi-speedometer2 me-2"></i>Overview</a>
+          <a class="nav-link" data-bs-toggle="tab" href="#tabUsers"><i class="bi bi-people me-2"></i>Users</a>
+          <a class="nav-link" data-bs-toggle="tab" href="#tabExperiments"><i class="bi bi-flask me-2"></i>Experiments</a>
+          <a class="nav-link" data-bs-toggle="tab" href="#tabSettings"><i class="bi bi-gear me-2"></i>Settings</a>
+        </nav>
+      </aside>
+      <main class="col-12 col-lg-9 col-xl-10 content-area">
+        <div class="tab-content">
+          <section class="tab-pane fade show active" id="tabOverview">
+            <div class="row g-3">
+              <div class="col-6 col-xl-3">
+                <div class="card"><div class="card-body"><div class="text-muted small">Total Users</div><div class="display-6">32</div></div></div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="card"><div class="card-body"><div class="text-muted small">Active Labs</div><div class="display-6">12</div></div></div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="card"><div class="card-body"><div class="text-muted small">Experiments</div><div class="display-6">128</div></div></div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="card"><div class="card-body"><div class="text-muted small">Pending Approvals</div><div class="display-6 text-warning">4</div></div></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab-pane fade" id="tabUsers">
+            <div class="row g-3">
+              <div class="col-12 col-xl-4">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">Add User</div>
+                  <div class="card-body">
+                    <form id="frmAddUser">
+                      <div class="mb-3"><label class="form-label">Name</label><input class="form-control" name="name" required></div>
+                      <div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" name="email" required></div>
+                      <div class="mb-3"><label class="form-label">Role</label>
+                        <select class="form-select" name="role">
+                          <option>Admin</option>
+                          <option>Scientist</option>
+                          <option>Technician</option>
+                        </select>
+                      </div>
+                      <button class="btn btn-primary w-100" type="submit">Add User</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-xl-8">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">Users</div>
+                  <div class="card-body p-0">
+                    <div class="table-responsive">
+                      <table id="tblUsers" class="table mb-0 align-middle">
+                        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th class="text-end">Actions</th></tr></thead>
+                        <tbody></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab-pane fade" id="tabExperiments">
+            <div class="row g-3">
+              <div class="col-12 col-xl-4">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">Create Experiment</div>
+                  <div class="card-body">
+                    <form id="frmAddExperiment">
+                      <div class="mb-3"><label class="form-label">Title</label><input class="form-control" name="title" required></div>
+                      <div class="mb-3"><label class="form-label">Lab</label><input class="form-control" name="lab" required></div>
+                      <button class="btn btn-primary w-100" type="submit">Create</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-xl-8">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">Experiments</div>
+                  <div class="card-body p-0">
+                    <div class="table-responsive">
+                      <table id="tblExperiments" class="table mb-0 align-middle">
+                        <thead><tr><th>Title</th><th>Lab</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+                        <tbody></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab-pane fade" id="tabSettings">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Branding</h5>
+                <p class="text-muted">Strict color palette enforced via CSS variables. Adjust logo under <code>/assets/img/logo.svg</code>.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script src="/assets/js/firebase.js"></script>
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/admin.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
